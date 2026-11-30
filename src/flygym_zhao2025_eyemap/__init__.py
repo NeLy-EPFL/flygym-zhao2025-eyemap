@@ -1,12 +1,15 @@
 """Compound-eye map for flygym's NeuroMechFly `rev2026` body, built from the
 ommatidia measured by Zhao et al. 2025."""
 
-from importlib.resources import files
+from pathlib import Path
 
 import numpy as np
 
-__all__ = ["load"]
+__all__ = ["EYE_MAP_PATH", "load"]
 __version__ = "0.1.0"
+
+# The eye map file, which flygym's `Retina` reads directly (its `eye_map_path`)
+EYE_MAP_PATH = Path(__file__).parent / "data/compound_eye.npz"
 
 
 def load() -> dict[str, np.ndarray]:
@@ -37,5 +40,5 @@ def load() -> dict[str, np.ndarray]:
         - `acceptance_angle`: deg; pixels farther than half of it from every optical
           axis are background.
     """
-    with np.load(files(__name__) / "data/compound_eye.npz") as data:
+    with np.load(EYE_MAP_PATH) as data:
         return {k: data[k] for k in data.files}

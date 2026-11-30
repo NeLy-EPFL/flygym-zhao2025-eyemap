@@ -12,6 +12,16 @@ or `pip install flygym-zhao2025-eyemap` on its own. The package only depends on 
 
 ## Use
 
+In flygym, select the map when creating the fly; the retina of the simulation then has 857 ommatidia per eye:
+
+```python
+from flygym.compose.fly import NeuroMechFly
+
+fly = NeuroMechFly(body_version="rev2026", eye_map="zhao2025")
+```
+
+flygym checks that the fly's eye camera settings match those the map was built for. To read the map and lens table directly:
+
 ```python
 import flygym_zhao2025_eyemap
 
@@ -20,7 +30,7 @@ eyemap["ommatidia_id_map"]  # (1024, 1024) int16, ids 1 to 857, 0 = background
 eyemap["pale_mask"]  # (857,) bool, True = pale, False = yellow
 ```
 
-`load()` returns a dict of arrays: the id maps for the left and right eye cameras (`ommatidia_id_map`, `ommatidia_id_map_right`), the pale/yellow mask, the lens table (`l_eye/lens`, `l_eye/axis`, `r_eye/lens`, `r_eye/axis`, `pq`, `dia`) and the camera settings the map was built for, named as in flygym's `vision.yaml`. See its docstring for details. The map only fits eye cameras with exactly these settings (see `data/vision_settings.yaml`).
+`EYE_MAP_PATH` is the path of the underlying `.npz` file. `load()` returns a dict of arrays: the id maps for the left and right eye cameras (`ommatidia_id_map`, `ommatidia_id_map_right`), the pale/yellow mask, the lens table (`l_eye/lens`, `l_eye/axis`, `r_eye/lens`, `r_eye/axis`, `pq`, `dia`) and the camera settings the map was built for, named as in flygym's `vision.yaml`. See its docstring for details. The map only fits eye cameras with exactly these settings (see `data/vision_settings.yaml`).
 
 ## License
 
