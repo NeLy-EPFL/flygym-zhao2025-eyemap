@@ -1,0 +1,32 @@
+# Eye camera settings for NeuroMechFly rev2026 that see all 857 optical axes of the
+# Zhao et al. 2025 eye map (to copy into flygym's neuromechfly_rev2026/vision.yaml).
+# Changes from flygym's previous settings (157 deg, 512 x 450 px, distortion 3.8,
+# zoom 2.72), which miss 61 ommatidia:
+# - Camera orientation: the optical axes all lie within 86 deg of one direction, but
+#   up to 90.6 deg from the previous view axis, out of reach of any perspective
+#   camera. The cameras are turned by 5.25 deg (rotation vector [4.89, 1.92, 0] deg
+#   in the camera frame), so that the axes reach at most 85.9 deg up, down, left and
+#   right of the view axis (perspective coordinates).
+# - fovy 172 deg on a square image, so the raw image reaches 86 deg on both axes.
+# - 1024 x 1024 px gives 1.6 deg per raw pixel at the image center
+#   (2 tan(86 deg) / 1024 rad); the median angle between neighboring optical axes is
+#   4.1 deg (2.6 deg at the 5th percentile).
+# - Fisheye: zoom z = 10.4 makes a pixel of the corrected image span the same angle
+#   at the center and at the edges (2 z^2 - z = 1 + tan(86 deg)^2), and d = 97.7
+#   (just under z^2 - z) makes the edges of the corrected image meet those of the raw
+#   image. Ommatidia then get 259 to 1047 pixels each (median 719). The corners of
+#   the corrected image lie beyond the pole of the distortion: flygym's fisheye
+#   correction fills them with mirrored copies of the image center. The eye map
+#   ignores them (id 0).
+# The right camera mirrors the left one: R_right = diag(1, -1, 1) R_left diag(-1, 1, 1).
+fovy_per_eye: 172
+raw_img_height_px: 1024
+raw_img_width_px: 1024
+num_ommatidia_per_eye: 857
+fisheye_distortion_coefficient: 97.7
+fisheye_zoom: 10.4
+sensors:
+  l_eye_cam:
+    orientation: [1.6611, -0.1103, -0.4075]
+  r_eye_cam:
+    orientation: [1.6611, 0.1103, -2.7341]
